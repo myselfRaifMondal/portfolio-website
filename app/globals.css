@@ -1,16 +1,10 @@
 :root {
-  /* Issue design tokens: cream stock, black ink, racing green, a little brass */
-  --paper: #f4f0e8;
-  --paper-deep: #ebe5d9;
-  --ink: #141414;
-  --ink-soft: rgba(20, 20, 20, 0.74);
-  --ink-faint: rgba(20, 20, 20, 0.64); /* 0.64 keeps small captions above 4.5:1 on both papers */
-  --green: #1f3b2d;
-  --brass: #a07f4a;
-  --rule: rgba(20, 20, 20, 0.16);
-  --display: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
-  --sans: var(--font-instrument-sans), 'Instrument Sans', system-ui, sans-serif;
-  --greek: var(--font-greek), 'EB Garamond', Georgia, serif;
+  --paper: #e7e8e9;
+  --ink: #101010;
+  --ink-soft: #4b4b4d;
+  --accent: #f2441d; /* too light for small text on paper: use it for shapes and large areas */
+  --rule: rgba(16, 16, 16, 0.2);
+  --header: 64px;
 }
 
 /* minimal reset (what the page relied on from Tailwind's preflight) */
@@ -54,14 +48,14 @@ iframe {
 html {
   background: var(--paper);
   color-scheme: light;
-  scroll-padding-top: 64px;
+  scroll-padding-top: var(--header);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font-geologica), 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -71,17 +65,13 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  color: var(--green);
-}
-
 ::selection {
-  background: rgba(31, 59, 45, 0.18);
+  background: rgba(242, 68, 29, 0.3);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 .sr-only {
@@ -96,11 +86,18 @@ a:hover {
   border: 0;
 }
 
-@media (max-width: 760px) {
-  /* keep focused elements clear of the floating booking button */
-  html {
-    scroll-padding-bottom: 88px;
-  }
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 130;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus-visible {
+  top: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {

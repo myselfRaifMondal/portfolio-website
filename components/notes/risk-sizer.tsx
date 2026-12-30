@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { equityCurve, normals } from '@/components/issue/quant';
+import { equityCurve, normals } from '@/components/home/quant';
 import { Slider } from './option-pricer';
 import styles from './article.module.css';
 
@@ -51,7 +51,7 @@ export function RiskSizer() {
         <div>
           <svg className={styles.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Simulated capital over ${DAYS} trading days at ${size}× size: worst drawdown ${(maxDd * 100).toFixed(1)}%, ending at ${final.toFixed(2)} times the start.`}>
             <line x1="0" x2={W} y1={py(1)} y2={py(1)} stroke="currentColor" strokeOpacity="0.25" strokeDasharray="4 4" />
-            <path d={d} fill="none" stroke="var(--green)" strokeWidth="1.4" />
+            <path d={d} fill="none" stroke="var(--accent)" strokeWidth="1.4" />
           </svg>
           <p className={styles.caption}>
             The same small daily edge and the same random days. Past a point, a bigger position does not earn more; it only makes the bad stretch deeper. Log scale; dashed line is the starting capital.

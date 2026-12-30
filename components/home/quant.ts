@@ -59,3 +59,19 @@ export function equityCurve(shocks: number[], dailyEdge: number, dailyVol: numbe
   }
   return { curve, maxDd, final: eq };
 }
+
+/** The forty daily draws that placed the slabs in the rendered volatility scene. */
+export const FORTY_DAYS = [
+  0.829, 1.581, -1.872, 0.199, 0.376, -0.984, -0.864, -0.033, 1.097, -0.267, 0.65, 1.527, 2.195, 1.372, -1.128, -0.977, -0.612, -1.663, -2.055, 1.07,
+  -1.337, 0.632, 0.295, -1.155, 0.766, 1.918, 0.961, 1.988, 0.014, -0.739, 0.402, 2.228, 0.923, -1.644, 0.903, 0.907, -0.346, 0.872, -1.123, 2.081,
+];
+
+/** What a yearly volatility means over those forty trading days, each as a share of the price. */
+export function fortyDays(vol: number) {
+  const typical = vol / Math.sqrt(252);
+  return {
+    typical,
+    worst: Math.min(...FORTY_DAYS) * typical,
+    insure: vol > 0 ? blackScholes(1, 1, 40 / 252, 0.065, vol).put : 0,
+  };
+}

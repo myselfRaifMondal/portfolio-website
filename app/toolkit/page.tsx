@@ -5,7 +5,7 @@ import styles from '@/components/notes/article.module.css';
 
 export const metadata: Metadata = {
   title: 'Toolkit | Raif Mondal',
-  description: 'The languages, libraries, data sources and methods I use for quantitative research, set as a type specimen.',
+  description: 'The languages, libraries, data sources and methods I use for quantitative research.',
   alternates: { canonical: '/toolkit/' },
 };
 
@@ -17,20 +17,16 @@ const KIT = [
   { group: 'Market data', name: 'Angel One SmartAPI', items: 'Live NSE ticks over WebSocket, Yahoo Finance, screener.in balance sheets, the BSE listing, Moneycontrol and Investing.com news.' },
   { group: 'Methods', name: 'Black-Scholes', items: 'Option pricing, maximum-likelihood credit buckets, probability of default and expected loss, Sharpe, drawdown and profit factor, execution simulation with spread and slippage.' },
   { group: 'Building', name: 'FastAPI & Streamlit', items: 'FastAPI, Flask, SQLAlchemy with SQLite and Postgres, Streamlit dashboards, Docker Compose, pytest.' },
-  { group: 'Charts', name: 'Matplotlib', items: 'Matplotlib, seaborn and Plotly for research; hand-drawn SVG for this site.' },
+  { group: 'Charts', name: 'Matplotlib', items: 'Matplotlib, seaborn and Plotly for research; SVG for the drawings on this site.' },
 ];
 
 export default function ToolkitPage() {
   return (
     <ArticleShell>
-      <div className={`${styles.strip} ${styles.kicker}`}>
-        <span>The Founder Issue · Specimen</span>
-        <span>Toolkit</span>
-      </div>
       <header className={styles.head}>
         <div className={styles.kicker}>What I work with</div>
         <h1 className={styles.title}>The toolkit</h1>
-        <p className={styles.dek}>Set like a type specimen: each tool in its own size, with the work it does. Only what my public research actually uses.</p>
+        <p className={styles.dek}>Each tool, and the work it does. Only what my public research actually uses.</p>
       </header>
       <section className={styles.specimen} aria-label="Tools by group">
         {KIT.map((k) => (
@@ -44,7 +40,7 @@ export default function ToolkitPage() {
       <nav className={styles.foot} aria-label="Research notes">
         {NOTES.slice(0, 2).map((n) => (
           <a key={n.slug} href={`/notes/${n.slug}/`} className={styles.footLink}>
-            <span className={styles.kicker}>Research note No. {n.no}</span>
+            <span className={styles.kicker}>Research note</span>
             <span className={styles.footTitle}>{n.title}</span>
           </a>
         ))}

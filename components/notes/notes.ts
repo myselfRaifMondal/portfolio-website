@@ -4,10 +4,10 @@ export type Block = { p: string } | { h: string } | { pull: string } | { figure:
 
 export type Note = {
   slug: string;
-  no: string;
   kicker: string;
   title: string;
   dek: string;
+  teaser: string; // the home page line
   repo?: string;
   body: Block[];
 };
@@ -15,10 +15,10 @@ export type Note = {
 export const NOTES: Note[] = [
   {
     slug: 'can-a-network-learn-black-scholes',
-    no: 'I',
     kicker: 'Derivatives · Machine learning',
     title: 'Can a network learn Black-Scholes?',
     dek: 'Teaching a model a formula we already know, to find out what it can and cannot be trusted with.',
+    teaser: 'Right on average and wrong at the strike is wrong where it matters.',
     repo: 'Derivative-Pricing',
     body: [
       { p: 'Black-Scholes is the rare thing in finance with a closed form. Give it a spot price, a strike, a volatility, a rate and a time, and it hands back the fair price of a European option. That makes it a useful test: if a neural network cannot learn a function we can already write down, it has no business pricing the ones we cannot.' },
@@ -32,10 +32,10 @@ export const NOTES: Note[] = [
   },
   {
     slug: 'turning-credit-scores-into-ratings',
-    no: 'II',
     kicker: 'Credit risk · Job simulation',
     title: 'Turning credit scores into ratings',
     dek: 'Where to draw the lines between FICO buckets, if the goal is to separate borrowers who default from those who do not.',
+    teaser: 'Letting the defaults choose where one bucket ends. From a JPMorgan job simulation on Forage.',
     repo: 'JP-Morgan-Quant-Projects',
     body: [
       { p: 'This came out of the JPMorgan Chase quantitative research job simulation on Forage. It is a set of practice tasks, not work done at JPMorgan, and I want to be plain about that. Of the four tasks, the one that stayed with me was the last: turning a continuous credit score into a small number of ratings.' },
@@ -48,10 +48,10 @@ export const NOTES: Note[] = [
   },
   {
     slug: 'twenty-three-years-of-balance-sheets',
-    no: 'III',
     kicker: 'Data engineering · Indian equities',
     title: 'Twenty-three years of balance sheets',
     dek: 'Building a fundamentals dataset for Indian companies, one polite request at a time.',
+    teaser: 'About 1,580 Indian companies, and what the missing ones teach.',
     repo: 'Fundamental-Financial-Data-Scrapper',
     body: [
       { p: 'Most quantitative ideas die on data before they die on maths. For Indian equities, clean and free fundamental data is hard to come by, so I wrote a scraper that walks the list of BSE-listed companies and collects each one’s balance sheet.' },
@@ -64,10 +64,10 @@ export const NOTES: Note[] = [
   },
   {
     slug: 'paper-fills-flatter-you',
-    no: 'IV',
     kicker: 'Execution · Risk',
     title: 'Paper fills flatter you',
     dek: 'Why a paper-trading engine should make you pay spread, slippage and margin, even when no money is at stake.',
+    teaser: 'The same trades, once spread, slippage and margin are charged.',
     repo: 'IndiPaperTrade',
     body: [
       { p: 'Most paper-trading tools fill every order at the last price, instantly and in full. That is the most generous counterparty in the world, and it teaches the wrong habits. IndiPaperTrade is my attempt at a less flattering one for Indian equities.' },
