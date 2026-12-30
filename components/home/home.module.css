@@ -1,0 +1,581 @@
+/* The gods stay on screen; the words pass them. */
+
+.page {
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page h1,
+.page h2 {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.page h1 {
+  font-size: clamp(40px, 5vw, 72px);
+}
+
+.page h2 {
+  font-size: clamp(32px, 3.7vw, 52px);
+}
+
+.page h3 {
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.page p {
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.page a {
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+
+.page a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.page .note {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.note b {
+  font-weight: 500;
+}
+
+.edge {
+  padding-inline: max(5vw, 18px);
+}
+
+.wide {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.page .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 24px;
+  border-radius: 24px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.page .button:hover {
+  text-decoration: underline;
+}
+
+/* ---------- the room ---------- */
+
+/* the scroll sets these as the ground changes from light to black to red */
+.main {
+  --bg: var(--paper);
+  --fg: var(--ink);
+}
+
+.room {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.page .room .note,
+.room dt {
+  color: inherit;
+  opacity: 0.82;
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 84px;
+  padding-right: calc(max(5vw, 18px) + 216px);
+}
+
+.top b {
+  margin-right: auto;
+  font-weight: 500;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.top nav {
+  display: flex;
+  gap: 30px;
+}
+
+.page .top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.page .top nav a:hover {
+  text-decoration: underline;
+}
+
+/* Booking stays in reach until the last section, which has its own button. It takes no room of its own. */
+.book {
+  position: sticky;
+  top: 18px;
+  z-index: 4;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-right: max(5vw, 18px);
+  pointer-events: none;
+}
+
+.book a {
+  pointer-events: auto;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.steps {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.step {
+  position: relative;
+  min-height: 190vh;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.step:first-child,
+.step:last-child {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.step > div {
+  width: min(37vw, 500px);
+  display: grid;
+  gap: 20px;
+  pointer-events: auto;
+}
+
+.step:first-child > div {
+  width: min(44vw, 600px);
+}
+
+/* Hypnos' wing reaches further left than anyone else */
+.step:nth-child(2) > div {
+  width: min(28vw, 430px);
+}
+
+/* where a menu link lands: the step's words in view, not its empty top edge */
+.anchor {
+  position: absolute;
+  top: calc(50% - 50vh);
+  top: calc(50% - 50svh);
+  scroll-margin-top: calc(-1 * var(--header));
+}
+
+/* ---------- volatility ---------- */
+
+.step .tool {
+  gap: 16px;
+}
+
+.tool label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+}
+
+.tool output {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: -4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.read {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+.read dt {
+  font-size: 15px;
+}
+
+.read dd {
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- research ---------- */
+
+.papers {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 130px);
+  background: #fff;
+}
+
+.papers ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 72px) clamp(28px, 5vw, 72px);
+  margin-block: clamp(34px, 5vw, 64px) 36px;
+}
+
+.page .papers li a {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.papers img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  background: var(--paper);
+}
+
+.papers a:hover h3 {
+  text-decoration: underline 1px;
+}
+
+/* ---------- rules ---------- */
+
+.rules {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(64px, 9vw, 130px);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.rules dl {
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.rules dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 6px 40px;
+  align-items: baseline;
+  padding-block: clamp(18px, 2.2vw, 30px);
+  border-top: 1px solid var(--ink);
+}
+
+.rules dt {
+  font-size: clamp(40px, 6.2vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.rules dd {
+  max-width: 46ch;
+  font-weight: 400;
+  font-size: 18px;
+}
+
+/* ---------- the end: Apollo again, in strips that slide until they line up ---------- */
+
+.end {
+  --bg: var(--ink);
+  --fg: var(--accent);
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(64px, 9vw, 130px) 26px;
+  background: var(--ink);
+  color: #f3f3f3;
+}
+
+.end .wide {
+  position: relative;
+  z-index: 1;
+}
+
+.slabs {
+  position: absolute;
+  right: max(-6vw, -90px);
+  bottom: 0;
+  width: min(62vw, 860px);
+  aspect-ratio: 1;
+}
+
+.slabs i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5.1%;
+  background-size: 100% 1960.8%;
+}
+
+.firms {
+  display: grid;
+  gap: 28px;
+  padding-bottom: 64px;
+}
+
+.firms h2 {
+  margin-bottom: 12px;
+}
+
+.last {
+  display: grid;
+  gap: 18px;
+  border-top: 1px solid #ffffff40;
+  padding-top: clamp(36px, 5vw, 64px);
+}
+
+.ways {
+  display: grid;
+  justify-items: start;
+  margin-top: 20px;
+}
+
+.ways a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.credit {
+  display: grid;
+  gap: 6px;
+  margin-top: clamp(48px, 7vw, 90px);
+  font-size: 15px;
+  color: #b9b9bb;
+}
+
+@media (min-width: 901px) {
+  .firms,
+  .last,
+  .credit {
+    width: 46%;
+  }
+}
+
+/* ---------- narrow screens: god above, words at the foot ---------- */
+
+@media (max-width: 900px) {
+  .top nav {
+    display: none;
+  }
+
+  .step {
+    min-height: 150vh;
+    align-items: flex-end;
+  }
+
+  .step:last-child {
+    min-height: 150vh;
+  }
+
+  .step > div,
+  .step:first-child > div,
+  .step:nth-child(2) > div {
+    flex: 1;
+    width: auto;
+    padding-bottom: 34px;
+    gap: 14px;
+  }
+
+  .anchor {
+    top: calc(100% - 100vh);
+    top: calc(100% - 100svh);
+  }
+
+  .rules dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slabs {
+    position: relative;
+    right: auto;
+    width: min(112%, 620px);
+    margin: 0 -6% 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .papers ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step .tool {
+    gap: 8px;
+  }
+
+  .tool .long {
+    display: none;
+  }
+}
+
+/* ---------- motion tied to the scroll, where the browser can do it off the main thread ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step > div {
+      animation:
+        come linear both,
+        go linear both;
+      animation-timeline: view();
+      animation-range:
+        cover 4% cover 32%,
+        cover 68% cover 94%;
+    }
+
+    .step:first-child > div {
+      animation: go linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 70%;
+    }
+
+    .step:last-child > div {
+      animation: come linear both;
+      animation-timeline: view();
+      animation-range: cover 4% cover 40%;
+    }
+
+    .papers h2,
+    .rules h2,
+    .firms > div,
+    .last h2 {
+      animation: come linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .papers img {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 48%;
+    }
+
+    .papers li:nth-child(2n) img {
+      animation-range: entry 35% cover 56%;
+    }
+
+    .papers h3,
+    .papers li p {
+      animation: come linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .rules dl div {
+      animation: fromLeft linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .rules dl div:nth-child(2n) {
+      animation-name: fromRight;
+    }
+
+    .slabs {
+      view-timeline: --face block;
+    }
+
+    .slabs i {
+      animation: slab linear both;
+      animation-timeline: --face;
+      animation-range: entry 5% entry 96%;
+    }
+
+    @media (max-width: 900px) {
+      .step:not(:first-child, :last-child) > div {
+        animation-range:
+          cover 0% cover 14%,
+          cover 84% cover 100%;
+      }
+
+      .step:last-child > div {
+        animation-range: cover 0% cover 14%;
+      }
+    }
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+@keyframes go {
+  to {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes fromLeft {
+  from {
+    transform: translateX(-38vw);
+  }
+}
+
+@keyframes fromRight {
+  from {
+    transform: translateX(38vw);
+  }
+}
+
+@keyframes slab {
+  from {
+    transform: translateX(var(--d));
+  }
+}

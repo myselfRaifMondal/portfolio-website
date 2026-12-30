@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import styles from '@/components/issue/issue.module.css';
+import { ArticleShell } from '@/components/notes/article-shell';
+import styles from '@/components/notes/article.module.css';
 
 export const metadata: Metadata = {
   title: 'Page not found | Raif Mondal',
@@ -8,22 +9,16 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className={styles.root}>
-      <div className={styles.wrap}>
-        <div className={`${styles.coverStrip} ${styles.kicker}`}>
-          <span>Issue No. 22</span>
-          <span>Errata</span>
-          <span>The Founder Issue</span>
-        </div>
-        <div className={styles.notFound}>
-          <p className={styles.kicker}>p. 404</p>
-          <h1 className={styles.bigTitle}>This page is not in the issue.</h1>
-          <p className={styles.standfirst}>The link may be old, or mistyped. Everything I have published is on the front page.</p>
-          <a href="/" className={styles.bookButton}>
-            Back to the cover
+    <ArticleShell>
+      <header className={styles.head}>
+        <h1 className={styles.title}>This piece is missing.</h1>
+        <p className={styles.dek}>The link may be old, or mistyped. Everything I have published starts on the front page.</p>
+        <p className={styles.dek}>
+          <a href="/" className={styles.source}>
+            Go to the front page
           </a>
-        </div>
-      </div>
-    </main>
+        </p>
+      </header>
+    </ArticleShell>
   );
 }

@@ -1,21 +1,23 @@
 # raifmondal.xyz
 
-Personal site of Raif Mondal, Founder & CEO of IndiQuant. It is set as a single-page editorial magazine, "The Founder Issue".
+Personal site of Raif Mondal, Founder & CEO of IndiQuant. Marble Greek gods, each cut into forty slabs (one per trading day), are rebuilt into one another as the page scrolls.
 
 ## Stack
 
 - Next.js 16 (App Router) with `output: 'export'`: the build is plain static HTML in `out/`.
-- React 19, CSS Modules, Instrument Serif and Instrument Sans via `next/font`.
-- Lenis for smooth scrolling, Radix Dialog for the booking and contact dialogs, Vercel Analytics.
+- React 19, CSS Modules, Geologica via `next/font`.
+- Lenis for smooth wheel scrolling, Radix Dialog for the booking dialog, Vercel Analytics.
 
 ## Where things live
 
-- `app/layout.tsx`: fonts, metadata, structured data.
-- `app/icon.svg`, `public/og.png`, `public/apple-touch-icon.png`: tab icon, share image and iPhone icon.
-- `app/not-found.tsx`: the 404 page.
-- `components/issue/`: the page itself. `site.ts` holds the email, Calendly and social links.
-- `vercel.json`: apex-to-www redirect and security headers.
-- `public/`: share image, iPhone icon, `robots.txt` and `sitemap.xml`.
+- `app/`: layout, metadata, structured data, routes, tab icon and the 404 page.
+- `components/home/`: the home page. `stage.ts` moves the gods with the scroll, `frames.ts` reads the frame packs, `quant.ts` holds the option maths, `site.ts` the email and links.
+- `components/notes/`: research notes and the pages that show them.
+- `public/gods/v1/`: the rendered frames. `d*.bin` are 1000px for desktop, `m*.bin` 720px for phones, `still/` the 4K resting poses. They are cached for a year, so **new renders need a new folder** (`v2`) and a new `GODS` path in `stage.ts`.
+- `public/notes-art/`: the research drawings.
+- `vercel.json`: apex-to-www redirect, caching and security headers.
+
+The statues were rendered in Blender from museum scans by SMK, the National Gallery of Denmark (CC0), and Three D Scans.
 
 ## Develop
 
@@ -26,6 +28,7 @@ pnpm dev
 
 ```bash
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 

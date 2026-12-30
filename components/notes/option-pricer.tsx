@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { blackScholes } from '@/components/issue/quant';
+import { blackScholes } from '@/components/home/quant';
 import styles from './article.module.css';
 
 const W = 560;
@@ -69,11 +69,11 @@ export function OptionPricer() {
           </dl>
           <svg className={styles.chart} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Call value across spot prices from 50 to 150, strike ${K}. At spot ${S} the call is worth ${o.call.toFixed(2)}.`}>
             <path d={payoff} fill="none" stroke="currentColor" strokeOpacity="0.35" strokeDasharray="4 4" />
-            <path d={value} fill="none" stroke="var(--green)" strokeWidth="1.6" />
+            <path d={value} fill="none" stroke="var(--accent)" strokeWidth="1.6" />
             <line x1={px(S)} x2={px(S)} y1="0" y2={H} stroke="currentColor" strokeOpacity="0.25" />
-            <circle cx={px(S)} cy={py(o.call)} r="4" fill="var(--green)" />
+            <circle cx={px(S)} cy={py(o.call)} r="4" fill="var(--accent)" />
           </svg>
-          <p className={styles.caption}>Green: call value today. Dashed: what it pays at expiry. The gap between them is time value.</p>
+          <p className={styles.caption}>Red: call value today. Dashed: what it pays at expiry. The gap between them is time value.</p>
         </div>
       </div>
     </figure>

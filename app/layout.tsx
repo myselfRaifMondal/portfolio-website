@@ -1,27 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Serif, Instrument_Sans, EB_Garamond } from 'next/font/google'
+import { Geologica } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { DESCRIPTION, GITHUB, LINKEDIN, SITE_URL, TITLE } from '@/components/issue/site'
+import { DESCRIPTION, GITHUB, LINKEDIN, SITE_URL, TITLE } from '@/components/home/site'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
-})
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument-sans',
-})
-// Instrument Serif has no Greek letters; the coin legends use EB Garamond's Greek subset.
-const greek = EB_Garamond({
-  subsets: ['greek'],
-  weight: '500',
-  variable: '--font-greek',
-  preload: false,
-})
+const geologica = Geologica({ subsets: ['latin'], variable: '--font-geologica' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,7 +19,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Raif Mondal, Founder & CEO of IndiQuant. The Founder Issue.' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Raif Mondal, Founder & CEO of IndiQuant, beside a marble head of Zeus cut into forty slabs.' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -43,11 +27,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ['/og.png'],
   },
-  icons: { apple: '/apple-touch-icon.png' },
+  icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f4f0e8',
+  themeColor: '#e7e8e9',
 }
 
 const person = {
@@ -67,11 +51,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${instrumentSans.variable} ${greek.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marks JS as available before paint, so reveal animations only hide content when they can show it again. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="en" className={geologica.variable}>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

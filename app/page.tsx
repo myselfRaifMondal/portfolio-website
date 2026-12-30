@@ -1,5 +1,5 @@
-import { IssuePage } from '@/components/issue/issue-page';
+import { HomePage } from '@/components/home/home-page';
 
 export default function Home() {
-  return <IssuePage />;
+  return <HomePage />;
 }

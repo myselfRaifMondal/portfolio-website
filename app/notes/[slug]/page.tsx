@@ -37,10 +37,6 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
   return (
     <ArticleShell>
-      <div className={`${styles.strip} ${styles.kicker}`}>
-        <span>The Founder Issue · Research notes</span>
-        <span>Note No. {note.no}</span>
-      </div>
       <article>
         <header className={styles.head}>
           <div className={styles.kicker}>{note.kicker}</div>
@@ -67,13 +63,13 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           })}
         </div>
       </article>
-      <nav className={styles.foot} aria-label="More from the issue">
+      <nav className={styles.foot} aria-label="More research">
         <a href={`/notes/${next.slug}/`} className={styles.footLink}>
           <span className={styles.kicker}>Next note</span>
           <span className={styles.footTitle}>{next.title}</span>
         </a>
-        <a href="/#notes" className={styles.footLink}>
-          <span className={styles.kicker}>Back to the issue</span>
+        <a href="/#research" className={styles.footLink}>
+          <span className={styles.kicker}>Back to the start</span>
           <span className={styles.footTitle}>All research notes</span>
         </a>
       </nav>

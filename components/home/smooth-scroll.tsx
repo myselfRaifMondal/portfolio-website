@@ -14,7 +14,7 @@ export function SmoothScroll() {
       lerp: 0.085,
       wheelMultiplier: 0.9,
       autoRaf: true,
-      anchors: { offset: -60 },
+      anchors: true,
       // let dialogs and the booking calendar scroll on their own
       prevent: (node) => !!node.closest('[role="dialog"]'),
     });
