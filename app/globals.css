@@ -4,7 +4,7 @@
   --ink-soft: #4b4b4d;
   --accent: #f2441d; /* too light for small text on paper: use it for shapes and large areas */
   --rule: rgba(16, 16, 16, 0.2);
-  --header: 64px;
+  --header: 72px;
 }
 
 /* minimal reset (what the page relied on from Tailwind's preflight) */
