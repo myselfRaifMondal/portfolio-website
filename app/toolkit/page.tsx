@@ -17,7 +17,7 @@ const KIT = [
   { group: 'Market data', name: 'Angel One SmartAPI', items: 'Live NSE ticks over WebSocket, Yahoo Finance, screener.in balance sheets, the BSE listing, Moneycontrol and Investing.com news.' },
   { group: 'Methods', name: 'Black-Scholes', items: 'Option pricing, maximum-likelihood credit buckets, probability of default and expected loss, Sharpe, drawdown and profit factor, execution simulation with spread and slippage.' },
   { group: 'Building', name: 'FastAPI & Streamlit', items: 'FastAPI, Flask, SQLAlchemy with SQLite and Postgres, Streamlit dashboards, Docker Compose, pytest.' },
-  { group: 'Charts', name: 'Matplotlib', items: 'Matplotlib, seaborn and Plotly for research; SVG for the drawings on this site.' },
+  { group: 'Charts', name: 'Matplotlib', items: 'Matplotlib, seaborn and Plotly for research.' },
 ];
 
 export default function ToolkitPage() {

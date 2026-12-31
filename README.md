@@ -1,6 +1,6 @@
 # raifmondal.xyz
 
-Personal site of Raif Mondal, Founder & CEO of IndiQuant. Marble Greek gods, each cut into forty slabs (one per trading day), are rebuilt into one another as the page scrolls.
+Personal site of Raif Mondal, Founder & CEO of IndiQuant. No pictures: each part of his story is a full screen of type, and the words move with the scroll to do what they say.
 
 ## Stack
 
@@ -11,13 +11,9 @@ Personal site of Raif Mondal, Founder & CEO of IndiQuant. Marble Greek gods, eac
 ## Where things live
 
 - `app/`: layout, metadata, structured data, routes, tab icon and the 404 page.
-- `components/home/`: the home page. `stage.ts` moves the gods with the scroll, `frames.ts` reads the frame packs, `quant.ts` holds the option maths, `site.ts` the email and links.
+- `components/home/`: the home page. `quant.ts` holds the option maths used in the notes, `site.ts` the email and links.
 - `components/notes/`: research notes and the pages that show them.
-- `public/gods/v1/`: the rendered frames. `d*.bin` are 1000px for desktop, `m*.bin` 720px for phones, `still/` the 4K resting poses. They are cached for a year, so **new renders need a new folder** (`v2`) and a new `GODS` path in `stage.ts`.
-- `public/notes-art/`: the research drawings.
-- `vercel.json`: apex-to-www redirect, caching and security headers.
-
-The statues were rendered in Blender from museum scans by SMK, the National Gallery of Denmark (CC0), and Three D Scans.
+- `vercel.json`: apex-to-www redirect and security headers.
 
 ## Develop
 

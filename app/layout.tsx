@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Raif Mondal, Founder & CEO of IndiQuant, beside a marble head of Zeus cut into forty slabs.' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Raif Mondal, Founder & CEO of IndiQuant.' }],
   },
   twitter: {
     card: 'summary_large_image',
